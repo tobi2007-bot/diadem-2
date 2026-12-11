@@ -1,0 +1,61 @@
+/* ═══════════════════════════════════════════════════════════════
+   DIADEM — sub-page layout (Talk to a Staff, Careers, Media, Reviews)
+   Contained hero card with icon tile · centred single-column content ·
+   service picker tiles · pill tabs.  Loaded AFTER theme.css.
+═══════════════════════════════════════════════════════════════ */
+body[data-page="consult"],body[data-page="careers"],body[data-page="media"],body[data-page="reviews"]{background:#EEF2FB}
+
+/* ── Hero: contained rounded card with a tilted icon tile ── */
+.page-hero{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  width:calc(100% - 40px);max-width:1240px;min-height:240px;
+  margin:28px auto 0!important;padding:54px 300px 54px 60px!important;
+  border-radius:32px!important;text-align:left!important;
+}
+.page-hero .label,.page-hero .page-hero-label{align-self:flex-start;margin-left:0!important;margin-right:auto!important}
+.page-hero h1{text-align:left!important;margin-left:0!important;max-width:680px}
+.page-hero p{text-align:left!important;margin-left:0!important;margin-right:0!important;max-width:620px}
+.page-hero-inner{margin:0!important;text-align:left!important;max-width:680px!important;padding:0!important}
+.page-hero::after{
+  content:'';position:absolute;right:70px;left:auto;bottom:auto;top:50%;width:176px;height:176px;border-radius:38px;
+  background:#fff;box-shadow:0 26px 60px rgba(0,0,0,.32);
+  transform:translateY(-50%) rotate(7deg);text-align:center;line-height:176px;font-size:80px;
+}
+body[data-page="consult"] .page-hero::after{content:'💬'}
+body[data-page="careers"] .page-hero::after{content:'💼'}
+body[data-page="media"] .page-hero::after{content:'📰'}
+body[data-page="reviews"] .page-hero::after{content:'⭐'}
+@media(max-width:900px){
+  .page-hero{padding:38px 26px!important;min-height:0;margin-top:20px!important;border-radius:26px!important}
+  .page-hero::after{display:none}
+}
+
+/* ── Talk to a Staff: centred request form ── */
+.schedule-wrap{display:block!important;max-width:1180px!important;padding:56px 24px 90px!important}
+.consult-form{max-width:760px;margin:0 auto!important;position:static!important;border:0!important;border-radius:28px!important;padding:40px 44px!important;box-shadow:0 20px 60px rgba(11,21,54,.12)!important}
+@media(max-width:560px){.consult-form{padding:26px 18px!important}}
+
+/* ── Careers: intro + openings side by side, form centred below ── */
+.careers-grid{background:transparent!important;display:block!important;max-width:1100px!important;margin:0 auto;padding:56px 24px 90px!important}
+.careers-info{display:grid;grid-template-columns:1.1fr 1fr;gap:6px 40px;align-items:start;margin-bottom:34px}
+.careers-info>div:last-child{grid-column:2;grid-row:1/5;margin-top:0!important;background:#fff!important;border:0!important;border-radius:24px!important;box-shadow:0 10px 36px rgba(11,21,54,.09);padding:28px!important}
+.cv-form-card{max-width:840px;margin:0 auto!important;border:0!important;border-radius:28px!important;padding:40px 44px!important;box-shadow:0 20px 60px rgba(11,21,54,.12)!important}
+@media(max-width:860px){.careers-info{grid-template-columns:1fr}.careers-info>div:last-child{grid-column:1;grid-row:auto;margin-top:20px!important}.cv-form-card{padding:26px 18px!important}}
+
+/* ── Media: centred pill tabs ── */
+.filter-bar{background:transparent!important;border:0!important;box-shadow:none!important;position:static!important;text-align:center;padding:30px 16px 0!important}
+.filter-inner{display:inline-flex!important;flex-wrap:wrap;justify-content:center;gap:4px!important;background:#fff;padding:6px!important;border-radius:999px;box-shadow:0 10px 30px rgba(11,21,54,.09);max-width:100%}
+.filter-btn{border:0!important;border-radius:999px!important;padding:10px 20px!important;background:transparent!important;color:#4F5B7A!important;font-weight:700!important}
+.filter-btn:hover{background:#F3F6FD!important;color:#0B1536!important}
+.filter-btn.active{background:#0A1B5C!important;color:#fff!important}
+
+/* ── Reviews: info cards in a row on top, form centred below ── */
+.trust-strip{width:calc(100% - 40px);max-width:1240px;margin:18px auto 0!important;background:#fff!important;color:#0B1536!important;border-radius:20px;box-shadow:0 10px 30px rgba(11,21,54,.08);padding:14px 20px!important}
+.trust-strip *{color:#0B1536!important}
+.review-page{display:flex!important;flex-direction:column;gap:28px;max-width:1100px!important;margin:0 auto;padding:44px 24px 90px!important}
+.review-page .sidebar{order:-1;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:100%;position:static!important}
+.review-page .form-card{width:100%;max-width:840px;margin:0 auto;border:0!important;border-radius:28px!important;padding:40px 44px!important;box-shadow:0 20px 60px rgba(11,21,54,.12)!important}
+.review-page .sidebar>*{margin:0!important;border:0!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(11,21,54,.08)}
+@media(max-width:900px){.review-page .sidebar{grid-template-columns:1fr}.review-page .form-card{padding:26px 18px!important}}
+
+.review-page{background:transparent!important}
